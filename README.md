@@ -1,147 +1,118 @@
-🌾 AgriConnect - Comprehensive Full Stack Web Application
+🌾 AgriTech - Full Stack Web Application
+AgriTech is an innovative platform built to connect farmers and buyers directly — enabling seamless crop trading, order tracking, and access to agricultural resources without intermediaries.
+The platform is developed using React.js (frontend), Node.js + Express (backend), and MySQL (database).
 
-AgriConnect is a fully functional and dynamic web-based platform meticulously designed to bridge the gap between farmers and buyers by facilitating direct crop trading and eliminating the necessity of third-party intermediaries.
-This platform has been architected using React.js for the frontend, Node.js + Express for the backend, and MySQL for efficient and secure data management.
+🚀 Features
+👨‍🌾 User Management - Secure Farmer & Buyer Registration / Login, Role-based access and JWT authentication.
+🌾 Crop Management - Farmers can add, view, and manage their crop listings, Buyers can browse and purchase crops directly.
+💰 Order Management - Buyers can place orders and track purchase history, Farmers can view received orders from buyers
+📦 Resource Module (Default Resources) - Displays predefined agricultural resources (fertilizers, seeds, compost, etc.), No manual addition required — resources are automatically seeded and stored in the database
+🔄 Marketplace Integration - Unified dashboard showing available crops and resources
+🧩 Other Key Features  -RESTful API Integration (Frontend ↔ Backend)
+                        Secure JWT Authentication
+                        MySQL Database for persistent storage
+                        Default Resource Seeding at Server Startup
+                        Ready for future scalability and enhancement
 
-🚀 Core Features
-
-👨‍🌾 Dual User Roles – Farmer and Buyer
-Secure registration and authentication for both farmers and buyers, ensuring a seamless and role-based experience.
-
-🌾 Crop Listing Management System
-Farmers can view existing crop listings, manage inventory, and track crop availability.
-
-💰 Order Placement and Transaction Monitoring
-Buyers can directly place orders and track their purchase history and transaction details.
-
-🔒 Robust Authentication Mechanism
-Encrypted passwords and secure login system powered by JWT (JSON Web Token) for safe access control.
-
-🔄 RESTful API Communication
-Smooth integration between frontend and backend using structured API endpoints.
-
-⚙️ Modular Architecture for Future Expansion
-The codebase is organized and scalable, making it simple to implement additional modules and features.
-
-🧩 Project Architecture
-AgriTech/
+🧱 Project Structure
+AGRITECH/
 │
-├── backend/                  # Node.js + Express.js + MySQL Backend
+├── backend/                     # Node.js + Express + MySQL Backend
+│   ├── server.js                # Main server file (includes all routes)
+│   ├── .env                     # Environment variables
+│   ├── package.json             # Backend dependencies
+│
+├── frontend/                    # React Frontend
 │   ├── src/
-│   │   ├── config/           # Database configuration and environment setup
-│   │   ├── controllers/      # Application logic for handling API routes
-│   │   ├── routes/           # API endpoint definitions
-│   │   └── models/           # Database schema (if applicable)
-│   ├── .env                  # Environment variable configuration
-│   ├── package.json
-│   └── server.js
+│   │   ├── components/          # Shared UI components
+│   │   ├── pages/               # Home, Login, Register, Crops, Orders, Resources, etc.
+│   │   └── App.js               # Main app router
+│   ├── public/
+│   └── package.json             # Frontend dependencies
 │
-├── frontend/                 # React.js Frontend Application
-│   ├── src/
-│   │   ├── components/       # Reusable UI Components
-│   │   ├── pages/            # Page-level components like Home, Login, Register, etc.
-│   │   └── App.js
-│   ├── package.json
-│   └── public/
-│
-└── README.md                 # Documentation file
+└── README.md                    # Project Documentation
 
-⚙️ Backend Configuration (Node.js + Express + MySQL)
-1️⃣ Navigate to the Backend Directory
+⚙️ Backend Setup (Node.js + Express + MySQL)
+1️⃣ Move into the backend folder
 cd backend
-
-2️⃣ Install Required Dependencies
+2️⃣ Install dependencies
 npm install
-
-3️⃣ Configure Environment Variables
-
-Create a .env file inside the backend directory and add the following:
-
+3️⃣ Create a .env file
+Inside /backend, create a .env file and add your credentials:
 PORT=5000
 DB_HOST=localhost
 DB_USER=root
 DB_PASSWORD=yourpassword
-DB_NAME=agriconnect
-
-4️⃣ Launch the Backend Server
+DB_NAME=agritech
+JWT_SECRET=your_jwt_secret
+4️⃣ Start the backend
 npm run dev
+✅ If successful, you’ll see:
+🚀 Server running on port 5000
+✅ Database connected successfully!
 
-
-✅ If the setup is successful, you will see:
-
-Server running on port 5000
-MySQL connected successfully
-
-💻 Frontend Configuration (React.js)
-1️⃣ Navigate to the Frontend Directory
+💻 Frontend Setup (React.js)
+1️⃣ Move into the frontend folder
 cd frontend
-
-2️⃣ Install All Dependencies
+2️⃣ Install dependencies
 npm install
-
-3️⃣ Start the React Development Server
+3️⃣ Start the frontend
 npm start
+✅ Frontend will run at:
+http://localhost:3000
 
-
-Your frontend will now run at:
-👉 http://localhost:3000
-
-🔗 Integrating Frontend with Backend
-
-Ensure that:
-
-The backend server is running on port 5000
-
-The frontend communicates with the backend using the correct API URL in Axios (e.g. http://localhost:5000/api/...)
-
-CORS is enabled in your backend using:
-
+🔗 Connecting Frontend & Backend
+Make sure the backend runs on port 5000 and the frontend connects to it properly.
+If using Axios for API calls, ensure the correct base URL is set:
+http://localhost:5000/api/...
+Enable CORS in backend (server.js):
 app.use(cors());
 
-🧠 Planned Future Enhancements
+🧩 Database Schema Overview
+Table Name	Description
+users	Stores farmer & buyer credentials
+crops	Farmer crop listings with quantity, price, and description
+orders	Buyer orders linked to crops and users
+resources	Default predefined agricultural resources (auto-seeded)
+🧠 Future Enhancements
+📱 Responsive mobile-first UI
+🧾 Online Payment Gateway Integration
+📊 Analytics Dashboard for Farmers
+🗺️ Location-Based Crop & Buyer Suggestions
+📸 Image Upload for Crops and Resources
+🔔 Notification system for order updates
 
-📱 Fully Responsive and Mobile-Friendly Design
-Optimizing user interfaces for seamless access on smartphones and tablets.
-
-🧾 Integrated Payment Gateway
-Enabling secure and direct online payments between farmers and buyers.
-
-📊 Advanced Analytics Dashboard
-Providing insights on crop sales, purchase trends, and user behavior.
-
-🗺️ Location-Based Crop Recommendations
-Suggesting optimal crops based on soil type, region, and climate.
-
-📸 Image Upload Functionality
-Allowing farmers to upload real images of their crops for buyer transparency.
-
-👨‍💻 Technology Stack
+👨‍💻 Technologies Used
 Layer	Technology
 Frontend	React.js, Axios, CSS
 Backend	Node.js, Express.js
 Database	MySQL
+Authentication	JWT (JSON Web Tokens)
 Version Control	Git & GitHub
-📦 Running the Complete Application
 
-Open two terminals and run the following:
-
-Terminal 1 – Backend
+📦 Run the Entire Project
+Open two terminals:
+Terminal 1 (Backend)
 cd backend
 npm run dev
 
-Terminal 2 – Frontend
+Terminal 2 (Frontend)
 cd frontend
 npm start
 
+Then open:
+👉 http://localhost:3000
 
-Then open your browser and navigate to 👉
-🌐 http://localhost:3000
-
-🎉 The AgriConnect application will be up and running!
-
-📚 Project Author
-
+📚 Author
 👤 Harsha M
-BCA Student | Full Stack Developer | NCC Cadet
+🎓 BCA Student | 💻 Full Stack Developer | 🎖️ NCC & MCC Cadet
 
-📩 Passionate about developing innovative and sustainable tech solutions for agriculture and community empowerment.
+🏁 Project Completion Status
+Component	Status
+Backend	✅ Completed
+Database	✅ Completed
+Frontend	🔄 80% (UI/UX Enhancements Remaining)
+Integration	✅ Fully Functional
+Testing	🔄 In Progress
+
+🌱 AgriTech aims to empower the agricultural community by simplifying trade, ensuring fair prices, and promoting sustainable digital growth in farming.
